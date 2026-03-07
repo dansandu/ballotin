@@ -8,6 +8,7 @@
 using dansandu::ballotin::diagnostics::TrackedObject;
 using dansandu::ballotin::diagnostics::TrackedObjectSession;
 using dansandu::ballotin::function::Function;
+using dansandu::ballotin::function::UniqueFunction;
 
 namespace
 {
@@ -364,10 +365,117 @@ TEST_CASE("function")
 
             Function<int()> assignee = [object = TrackedObject{session}]() { return 31; };
 
+            REQUIRE(session.getCreatedInstances() == 6);
+
+            REQUIRE(session.getCopyConstructorCalls() == 0);
+
+            REQUIRE(session.getMoveConstructorCalls() == 4);
+
+            REQUIRE(session.getCopyAssignmentCalls() == 0);
+
+            REQUIRE(session.getMoveAssignmentCalls() == 0);
+
+            REQUIRE(session.getDestructorCalls() == 4);
+
             REQUIRE(!original.isEmpty());
 
             REQUIRE(!assignee.isEmpty());
+
+            assignee = original;
+
+            REQUIRE(session.getCreatedInstances() == 7);
+
+            REQUIRE(session.getCopyConstructorCalls() == 1);
+
+            REQUIRE(session.getMoveConstructorCalls() == 4);
+
+            REQUIRE(session.getCopyAssignmentCalls() == 0);
+
+            REQUIRE(session.getMoveAssignmentCalls() == 0);
+
+            REQUIRE(session.getDestructorCalls() == 5);
+
+            REQUIRE(!original.isEmpty());
+
+            REQUIRE(!assignee.isEmpty());
+
+            REQUIRE(assignee() == 17);
+
+            REQUIRE(original() == 17);
         }
+
+        REQUIRE(session.getCreatedInstances() == 7);
+
+        REQUIRE(session.getCopyConstructorCalls() == 1);
+
+        REQUIRE(session.getMoveConstructorCalls() == 4);
+
+        REQUIRE(session.getCopyAssignmentCalls() == 0);
+
+        REQUIRE(session.getMoveAssignmentCalls() == 0);
+
+        REQUIRE(session.getDestructorCalls() == 7);
+    }
+
+    SECTION("move assignment")
+    {
+        auto session = TrackedObjectSession{};
+
+        {
+            Function<int()> original = [object = TrackedObject{session}]() { return 17; };
+
+            Function<int()> assignee = [object = TrackedObject{session}]() { return 31; };
+
+            REQUIRE(session.getCreatedInstances() == 6);
+
+            REQUIRE(session.getCopyConstructorCalls() == 0);
+
+            REQUIRE(session.getMoveConstructorCalls() == 4);
+
+            REQUIRE(session.getCopyAssignmentCalls() == 0);
+
+            REQUIRE(session.getMoveAssignmentCalls() == 0);
+
+            REQUIRE(session.getDestructorCalls() == 4);
+
+            REQUIRE(!original.isEmpty());
+
+            REQUIRE(!assignee.isEmpty());
+
+            assignee = std::move(original);
+
+            REQUIRE(session.getCreatedInstances() == 6);
+
+            REQUIRE(session.getCopyConstructorCalls() == 0);
+
+            REQUIRE(session.getMoveConstructorCalls() == 4);
+
+            REQUIRE(session.getCopyAssignmentCalls() == 0);
+
+            REQUIRE(session.getMoveAssignmentCalls() == 0);
+
+            REQUIRE(session.getDestructorCalls() == 5);
+
+            REQUIRE(original.isEmpty());
+
+            REQUIRE(!assignee.isEmpty());
+
+            REQUIRE(assignee() == 17);
+
+            REQUIRE_THROW(std::logic_error, original());
+        }
+
+        REQUIRE(session.getCreatedInstances() == 6);
+
+        REQUIRE(session.getCopyConstructorCalls() == 0);
+
+        REQUIRE(session.getMoveConstructorCalls() == 4);
+
+        REQUIRE(session.getCopyAssignmentCalls() == 0);
+
+        REQUIRE(session.getMoveAssignmentCalls() == 0);
+
+        REQUIRE(session.getDestructorCalls() == 6);
     }
 
     SECTION("argument passing by mutable left value reference")
@@ -564,6 +672,8 @@ TEST_CASE("function")
 
         SECTION("negative")
         {
+            REQUIRE(!std::is_assignable_v<Function<void()>, UniqueFunction<void()>>);
+
             REQUIRE(!std::is_assignable_v<Function<void(int&)>, void (*)(int)>);
 
             REQUIRE(!std::is_assignable_v<Function<void(int)>, void (*)(int&)>);
