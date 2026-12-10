@@ -15,6 +15,6 @@ enum class TextHighlight
     Magenta,
 };
 
-PRALINE_EXPORT std::wstring highlightText(const std::wstring& text, const TextHighlight textHighlight);
+PRALINE_EXPORT std::string highlightText(const std::string& text, const TextHighlight textHighlight);
 
 }

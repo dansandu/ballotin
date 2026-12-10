@@ -5,7 +5,7 @@
 namespace dansandu::ballotin::console
 {
 
-std::wstring highlightText(const std::wstring& text, const TextHighlight textHighlight)
+std::string highlightText(const std::string& text, const TextHighlight textHighlight)
 {
     if (text.empty())
     {
@@ -17,15 +17,15 @@ std::wstring highlightText(const std::wstring& text, const TextHighlight textHig
     case TextHighlight::None:
         return text;
     case TextHighlight::Red:
-        return L"\x1B[31m" + text + L"\x1B[0m";
+        return "\x1B[31m" + text + "\x1B[0m";
     case TextHighlight::Green:
-        return L"\x1B[32m" + text + L"\x1B[0m";
+        return "\x1B[32m" + text + "\x1B[0m";
     case TextHighlight::Yellow:
-        return L"\x1B[33m" + text + L"\x1B[0m";
+        return "\x1B[33m" + text + "\x1B[0m";
     case TextHighlight::Blue:
-        return L"\x1B[34m" + text + L"\x1B[0m";
+        return "\x1B[34m" + text + "\x1B[0m";
     case TextHighlight::Magenta:
-        return L"\x1B[35m" + text + L"\x1B[0m";
+        return "\x1B[35m" + text + "\x1B[0m";
     default:
         throw std::logic_error{"unknown text highlight"};
     }
