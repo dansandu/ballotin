@@ -12,160 +12,153 @@ class CustomTypeTag
 
 using CustomType = TypePrototype<CustomTypeTag, int, TypeFeature::all>;
 
-TEST_CASE("type_prototype")
+TEST_CLASS(TypePrototypeTest)
 {
-    const auto ia = 9;
-
-    const auto ib = 4;
-
-    auto a = CustomType{ia};
-
-    auto b = CustomType{ib};
-
-    SECTION("underlying conversion")
+public:
+    TEST_METHOD(underlying_conversion)
     {
-        REQUIRE(a.getUnderlying() == ia);
+        REQUIRE(a_.getUnderlying() == ia_);
 
-        REQUIRE(b.getUnderlying() == ib);
+        REQUIRE(b_.getUnderlying() == ib_);
     }
 
-    SECTION("addition")
+    TEST_METHOD(addition)
     {
-        REQUIRE(a + b == CustomType{ia + ib});
+        REQUIRE(a_ + b_ == CustomType{ia_ + ib_});
     }
 
-    SECTION("implace addition")
+    TEST_METHOD(in_place_addition)
     {
-        a += b;
+        a_ += b_;
 
-        REQUIRE(a.getUnderlying() == ia + ib);
+        REQUIRE(a_.getUnderlying() == ia_ + ib_);
 
-        REQUIRE(b.getUnderlying() == ib);
+        REQUIRE(b_.getUnderlying() == ib_);
     }
 
-    SECTION("pre-increment")
+    TEST_METHOD(pre_increment)
     {
-        const auto preIncremented = ++a;
+        const auto preIncremented = ++a_;
 
-        REQUIRE(preIncremented.getUnderlying() == ia + 1);
+        REQUIRE(preIncremented.getUnderlying() == ia_ + 1);
 
-        REQUIRE(a.getUnderlying() == ia + 1);
+        REQUIRE(a_.getUnderlying() == ia_ + 1);
     }
 
-    SECTION("post-increment")
+    TEST_METHOD(post_increment)
     {
-        const auto postIncremented = a++;
+        const auto postIncremented = a_++;
 
-        REQUIRE(postIncremented.getUnderlying() == ia);
+        REQUIRE(postIncremented.getUnderlying() == ia_);
 
-        REQUIRE(a.getUnderlying() == ia + 1);
+        REQUIRE(a_.getUnderlying() == ia_ + 1);
     }
 
-    SECTION("subtraction")
+    TEST_METHOD(subtraction)
     {
-        REQUIRE(a - b == CustomType{ia - ib});
+        REQUIRE(a_ - b_ == CustomType{ia_ - ib_});
     }
 
-    SECTION("implace subtraction")
+    TEST_METHOD(in_place_subtraction)
     {
-        a -= b;
+        a_ -= b_;
 
-        REQUIRE(a.getUnderlying() == ia - ib);
+        REQUIRE(a_.getUnderlying() == ia_ - ib_);
 
-        REQUIRE(b.getUnderlying() == ib);
+        REQUIRE(b_.getUnderlying() == ib_);
     }
 
-    SECTION("pre-decrement")
+    TEST_METHOD(pre_decrement)
     {
-        const auto preDecrement = --a;
+        const auto preDecrement = --a_;
 
-        REQUIRE(preDecrement.getUnderlying() == ia - 1);
+        REQUIRE(preDecrement.getUnderlying() == ia_ - 1);
 
-        REQUIRE(a.getUnderlying() == ia - 1);
+        REQUIRE(a_.getUnderlying() == ia_ - 1);
     }
 
-    SECTION("post-decrement")
+    TEST_METHOD(post_decrement)
     {
-        const auto postDecrement = a--;
+        const auto postDecrement = a_--;
 
-        REQUIRE(postDecrement.getUnderlying() == ia);
+        REQUIRE(postDecrement.getUnderlying() == ia_);
 
-        REQUIRE(a.getUnderlying() == ia - 1);
+        REQUIRE(a_.getUnderlying() == ia_ - 1);
     }
 
-    SECTION("multiplication")
+    TEST_METHOD(multiplication)
     {
-        REQUIRE(a * b == CustomType{ia * ib});
+        REQUIRE(a_ * b_ == CustomType{ia_ * ib_});
     }
 
-    SECTION("implace multiplication")
+    TEST_METHOD(in_place_multiplication)
     {
-        a *= b;
+        a_ *= b_;
 
-        REQUIRE(a.getUnderlying() == ia * ib);
+        REQUIRE(a_.getUnderlying() == ia_ * ib_);
 
-        REQUIRE(b.getUnderlying() == ib);
+        REQUIRE(b_.getUnderlying() == ib_);
     }
 
-    SECTION("division")
+    TEST_METHOD(division)
     {
-        REQUIRE(a / b == CustomType{ia / ib});
+        REQUIRE(a_ / b_ == CustomType{ia_ / ib_});
     }
 
-    SECTION("implace division")
+    TEST_METHOD(in_place_division)
     {
-        a /= b;
+        a_ /= b_;
 
-        REQUIRE(a.getUnderlying() == ia / ib);
+        REQUIRE(a_.getUnderlying() == ia_ / ib_);
 
-        REQUIRE(b.getUnderlying() == ib);
+        REQUIRE(b_.getUnderlying() == ib_);
     }
 
-    SECTION("string conversion")
+    TEST_METHOD(string_conversion)
     {
-        REQUIRE(a.toString() == "9");
+        REQUIRE(a_.toString() == "9");
 
-        REQUIRE(b.toString() == "4");
+        REQUIRE(b_.toString() == "4");
     }
 
-    SECTION("stream conversion function")
+    TEST_METHOD(stream_conversion_function)
     {
         auto stream = std::stringstream{};
 
-        stream << a;
+        stream << a_;
 
         REQUIRE(stream.str() == "9");
     }
 
-    SECTION("stream conversion method")
+    TEST_METHOD(stream_conversion_method)
     {
         auto stream = std::stringstream{};
 
-        a.toStream(stream);
+        a_.toStream(stream);
 
         REQUIRE(stream.str() == "9");
     }
 
-    SECTION("relational operations")
+    TEST_METHOD(relational_operations)
     {
-        REQUIRE(a == a);
+        REQUIRE(a_ == a_);
 
-        REQUIRE(a <= a);
+        REQUIRE(a_ <= a_);
 
-        REQUIRE(a >= a);
+        REQUIRE(a_ >= a_);
 
-        REQUIRE(a != b);
+        REQUIRE(a_ != b_);
 
-        REQUIRE(b < a);
+        REQUIRE(b_ < a_);
 
-        REQUIRE(a > b);
+        REQUIRE(a_ > b_);
 
-        REQUIRE(b <= a);
+        REQUIRE(b_ <= a_);
 
-        REQUIRE(a >= b);
+        REQUIRE(a_ >= b_);
     }
 
-    SECTION("conversion from size type")
+    TEST_METHOD(conversion_from_size_type)
     {
         REQUIRE_THROW(std::out_of_range, CustomType::fromSizeType(std::numeric_limits<size_t>::max()));
 
@@ -177,4 +170,11 @@ TEST_CASE("type_prototype")
 
         REQUIRE(CustomType::fromSizeType(integerMaximum).getUnderlying() == integerMaximum);
     }
-}
+
+private:
+    static constexpr auto ia_ = 9;
+    static constexpr auto ib_ = 4;
+
+    CustomType a_{ia_};
+    CustomType b_{ib_};
+};

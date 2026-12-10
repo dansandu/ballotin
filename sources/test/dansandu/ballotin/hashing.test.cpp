@@ -14,125 +14,120 @@ enum class MyEnum
     c,
 };
 
-TEST_CASE("hashing")
+TEST_CLASS(HashingTest)
 {
-    SECTION("32-bit hash")
+public:
+    TEST_METHOD(hash_32_bit_integers)
     {
-        SECTION("hash integers")
-        {
-            const auto a = getHashCode32(13);
+        const auto a = getHashCode32(13);
 
-            const auto b = getHashCode32(29);
+        const auto b = getHashCode32(29);
 
-            REQUIRE(a != b);
+        REQUIRE(a != b);
 
-            REQUIRE(a == 1008382536u);
+        REQUIRE(a == 1008382536u);
 
-            REQUIRE(b == 1054778200u);
+        REQUIRE(b == 1054778200u);
 
-            const auto combined = hashCombine(a, b);
+        const auto combined = hashCombine(a, b);
 
-            REQUIRE(a != combined);
+        REQUIRE(a != combined);
 
-            REQUIRE(b != combined);
-        }
-
-        SECTION("hash enums")
-        {
-            const auto a = getHashCode32(MyEnum::a);
-
-            const auto b = getHashCode32(MyEnum::b);
-
-            REQUIRE(a != b);
-
-            REQUIRE(a == 1268118805u);
-
-            REQUIRE(b == 4218009092u);
-
-            const auto combined = hashCombine(a, b);
-
-            REQUIRE(a != combined);
-
-            REQUIRE(b != combined);
-        }
-
-        SECTION("hash strings")
-        {
-            const auto a = getHashCode32(std::string("abcd"));
-
-            const auto b = getHashCode32(std::string("abce"));
-
-            REQUIRE(a != b);
-
-            REQUIRE(a == 3459545533u);
-
-            REQUIRE(b == 3442767914u);
-
-            const auto combined = hashCombine(a, b);
-
-            REQUIRE(a != combined);
-
-            REQUIRE(b != combined);
-        }
+        REQUIRE(b != combined);
     }
 
-    SECTION("64-bit hash")
+    TEST_METHOD(hash_32_bit_enums)
     {
-        SECTION("hash integers")
-        {
-            const auto a = getHashCode64(13);
+        const auto a = getHashCode32(MyEnum::a);
 
-            const auto b = getHashCode64(29);
+        const auto b = getHashCode32(MyEnum::b);
 
-            REQUIRE(a != b);
+        REQUIRE(a != b);
 
-            REQUIRE(a == 3248637502162946472ull);
+        REQUIRE(a == 1268118805u);
 
-            REQUIRE(b == 3224642333295973048ull);
+        REQUIRE(b == 4218009092u);
 
-            const auto combined = hashCombine(a, b);
+        const auto combined = hashCombine(a, b);
 
-            REQUIRE(a != combined);
+        REQUIRE(a != combined);
 
-            REQUIRE(b != combined);
-        }
-
-        SECTION("hash enums")
-        {
-            const auto a = getHashCode64(MyEnum::a);
-
-            const auto b = getHashCode64(MyEnum::b);
-
-            REQUIRE(a != b);
-
-            REQUIRE(a == 5558979605539197941ull);
-
-            REQUIRE(b == 12478008331234465636ull);
-
-            const auto combined = hashCombine(a, b);
-
-            REQUIRE(a != combined);
-
-            REQUIRE(b != combined);
-        }
-
-        SECTION("hash strings")
-        {
-            const auto a = getHashCode64(std::string("abcd"));
-
-            const auto b = getHashCode64(std::string("abce"));
-
-            REQUIRE(a != b);
-
-            REQUIRE(a == 18165163011005162717ull);
-
-            REQUIRE(b == 18165161911493534506ull);
-
-            const auto combined = hashCombine(a, b);
-
-            REQUIRE(a != combined);
-
-            REQUIRE(b != combined);
-        }
+        REQUIRE(b != combined);
     }
-}
+
+    TEST_METHOD(hash_32_bit_strings)
+    {
+        const auto a = getHashCode32(std::string("abcd"));
+
+        const auto b = getHashCode32(std::string("abce"));
+
+        REQUIRE(a != b);
+
+        REQUIRE(a == 3459545533u);
+
+        REQUIRE(b == 3442767914u);
+
+        const auto combined = hashCombine(a, b);
+
+        REQUIRE(a != combined);
+
+        REQUIRE(b != combined);
+    }
+
+    TEST_METHOD(hash_64_bit_integers)
+    {
+        const auto a = getHashCode64(13);
+
+        const auto b = getHashCode64(29);
+
+        REQUIRE(a != b);
+
+        REQUIRE(a == 3248637502162946472ull);
+
+        REQUIRE(b == 3224642333295973048ull);
+
+        const auto combined = hashCombine(a, b);
+
+        REQUIRE(a != combined);
+
+        REQUIRE(b != combined);
+    }
+
+    TEST_METHOD(hash_64_bit_enums)
+    {
+        const auto a = getHashCode64(MyEnum::a);
+
+        const auto b = getHashCode64(MyEnum::b);
+
+        REQUIRE(a != b);
+
+        REQUIRE(a == 5558979605539197941ull);
+
+        REQUIRE(b == 12478008331234465636ull);
+
+        const auto combined = hashCombine(a, b);
+
+        REQUIRE(a != combined);
+
+        REQUIRE(b != combined);
+    }
+
+    TEST_METHOD(hash_64_bit_strings)
+    {
+        const auto a = getHashCode64(std::string("abcd"));
+
+        const auto b = getHashCode64(std::string("abce"));
+
+        REQUIRE(a != b);
+
+        REQUIRE(a == 18165163011005162717ull);
+
+        REQUIRE(b == 18165161911493534506ull);
+
+        const auto combined = hashCombine(a, b);
+
+        REQUIRE(a != combined);
+
+        REQUIRE(b != combined);
+    }
+};
