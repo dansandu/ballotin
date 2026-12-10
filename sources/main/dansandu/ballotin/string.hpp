@@ -32,10 +32,6 @@ DANSANDU_BALLOTIN_EXPORT std::string trim(const std::string_view string);
 
 using dansandu::journey::utility::format;
 
-using dansandu::journey::utility::wformat;
-
-using dansandu::journey::utility::toWideString;
-
 using dansandu::journey::utility::replaceBackSlashes;
 
 }

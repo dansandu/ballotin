@@ -106,12 +106,6 @@ public:
         return stream << integerPrototype.underlying_;
     }
 
-    friend inline std::wostream& operator<<(std::wostream& stream, const TypePrototype& integerPrototype)
-        requires(hasFeatures(TypeFeature::stringConversion))
-    {
-        return stream << integerPrototype.underlying_;
-    }
-
     static constexpr TypePrototype fromSizeType(const size_t size)
         requires(hasFeatures(TypeFeature::safeSizeTypeConversion) && std::integral<UnderlyingType>)
     {
@@ -201,19 +195,7 @@ public:
         return std::to_string(underlying_);
     }
 
-    std::wstring toWideString() const
-        requires(hasFeatures(TypeFeature::stringConversion))
-    {
-        return std::to_wstring(underlying_);
-    }
-
     void toStream(std::ostream& stream)
-        requires(hasFeatures(TypeFeature::stringConversion))
-    {
-        stream << underlying_;
-    }
-
-    void toStream(std::wostream& stream)
         requires(hasFeatures(TypeFeature::stringConversion))
     {
         stream << underlying_;

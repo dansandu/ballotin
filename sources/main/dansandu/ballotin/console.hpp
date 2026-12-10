@@ -17,6 +17,6 @@ enum class TextHighlight
     Magenta,
 };
 
-DANSANDU_BALLOTIN_EXPORT std::wstring highlightText(const std::wstring& text, const TextHighlight textHighlight);
+DANSANDU_BALLOTIN_EXPORT std::string highlightText(const std::string& text, const TextHighlight textHighlight);
 
 }
