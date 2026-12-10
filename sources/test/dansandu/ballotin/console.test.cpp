@@ -10,44 +10,44 @@ TEST_CASE("console")
     {
         SECTION("none")
         {
-            const auto actual = highlightText(L"some text", TextHighlight::None);
+            const auto actual = highlightText("some text", TextHighlight::None);
 
-            REQUIRE(actual == L"some text");
+            REQUIRE(actual == "some text");
         }
 
         SECTION("red")
         {
-            const auto actual = highlightText(L"some red text", TextHighlight::Red);
+            const auto actual = highlightText("some red text", TextHighlight::Red);
 
-            REQUIRE(actual == L"\x1B[31msome red text\x1B[0m");
+            REQUIRE(actual == "\x1B[31msome red text\x1B[0m");
         }
 
         SECTION("green")
         {
-            const auto actual = highlightText(L"some green text", TextHighlight::Green);
+            const auto actual = highlightText("some green text", TextHighlight::Green);
 
-            REQUIRE(actual == L"\x1B[32msome green text\x1B[0m");
+            REQUIRE(actual == "\x1B[32msome green text\x1B[0m");
         }
 
         SECTION("yellow")
         {
-            const auto actual = highlightText(L"some yellow text", TextHighlight::Yellow);
+            const auto actual = highlightText("some yellow text", TextHighlight::Yellow);
 
-            REQUIRE(actual == L"\x1B[33msome yellow text\x1B[0m");
+            REQUIRE(actual == "\x1B[33msome yellow text\x1B[0m");
         }
 
         SECTION("blue")
         {
-            const auto actual = highlightText(L"some blue text", TextHighlight::Blue);
+            const auto actual = highlightText("some blue text", TextHighlight::Blue);
 
-            REQUIRE(actual == L"\x1B[34msome blue text\x1B[0m");
+            REQUIRE(actual == "\x1B[34msome blue text\x1B[0m");
         }
 
         SECTION("magenta")
         {
-            const auto actual = highlightText(L"some magenta text", TextHighlight::Magenta);
+            const auto actual = highlightText("some magenta text", TextHighlight::Magenta);
 
-            REQUIRE(actual == L"\x1B[35msome magenta text\x1B[0m");
+            REQUIRE(actual == "\x1B[35msome magenta text\x1B[0m");
         }
     }
 }

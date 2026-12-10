@@ -128,13 +128,6 @@ TEST_CASE("type_prototype")
         REQUIRE(b.toString() == "4");
     }
 
-    SECTION("wide string conversion")
-    {
-        REQUIRE(a.toWideString() == L"9");
-
-        REQUIRE(b.toWideString() == L"4");
-    }
-
     SECTION("stream conversion function")
     {
         auto stream = std::stringstream{};
@@ -144,15 +137,6 @@ TEST_CASE("type_prototype")
         REQUIRE(stream.str() == "9");
     }
 
-    SECTION("wide stream conversion function")
-    {
-        auto stream = std::wstringstream{};
-
-        stream << a;
-
-        REQUIRE(stream.str() == L"9");
-    }
-
     SECTION("stream conversion method")
     {
         auto stream = std::stringstream{};
@@ -160,15 +144,6 @@ TEST_CASE("type_prototype")
         a.toStream(stream);
 
         REQUIRE(stream.str() == "9");
-    }
-
-    SECTION("wide stream conversion method")
-    {
-        auto stream = std::wstringstream{};
-
-        a.toStream(stream);
-
-        REQUIRE(stream.str() == L"9");
     }
 
     SECTION("relational operations")
