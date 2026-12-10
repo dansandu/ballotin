@@ -10,83 +10,78 @@ using dansandu::ballotin::string::replaceBackSlashes;
 using dansandu::ballotin::string::split;
 using dansandu::ballotin::string::trim;
 
-TEST_CASE("string")
+TEST_CLASS(StringTest)
 {
-    SECTION("join")
+public:
+    TEST_METHOD(join_nonempty_separator_and_list)
     {
-        SECTION("nonempty separator and list")
-        {
-            std::vector<int> integers = {1, 2, 3, 4};
+        std::vector<int> integers = {1, 2, 3, 4};
 
-            REQUIRE(join(integers, ", ") == "1, 2, 3, 4");
-        }
-
-        SECTION("empty separator and nonempty list")
-        {
-            std::vector<int> integers = {1, 2, 3, 4};
-
-            REQUIRE(join(integers, "") == "1234");
-        }
-
-        SECTION("nonempty separator and empty list")
-        {
-            std::vector<int> integers;
-
-            REQUIRE(join(integers, "#") == "");
-        }
-
-        SECTION("empty separator and empty list")
-        {
-            std::vector<int> integers;
-
-            REQUIRE(join(integers, "") == "");
-        }
+        REQUIRE(join(integers, ", ") == "1, 2, 3, 4");
     }
 
-    SECTION("format")
+    TEST_METHOD(join_empty_separator_and_nonempty_list)
+    {
+        std::vector<int> integers = {1, 2, 3, 4};
+
+        REQUIRE(join(integers, "") == "1234");
+    }
+
+    TEST_METHOD(join_nonempty_separator_and_empty_list)
+    {
+        std::vector<int> integers;
+
+        REQUIRE(join(integers, "#") == "");
+    }
+
+    TEST_METHOD(join_empty_separator_and_empty_list)
+    {
+        std::vector<int> integers;
+
+        REQUIRE(join(integers, "") == "");
+    }
+
+    TEST_METHOD(format)
     {
         REQUIRE(format(2, " + ", 3, " = ", 5) == "2 + 3 = 5");
 
         REQUIRE(format("The ", "cat", " jumped the ", "fence", " twice") == "The cat jumped the fence twice");
     }
 
-    SECTION("split")
+    TEST_METHOD(split_throws_on_empty_separator)
     {
-        SECTION("split case #1")
-        {
-            REQUIRE_THROW(std::invalid_argument, split("a b c", ""));
-        }
-
-        SECTION("split case #2")
-        {
-            const auto expected = std::vector<std::string>{{{"a"}, {"bcd"}, {"ef"}}};
-
-            REQUIRE(split("  a bcd ef ", " ") == expected);
-        }
-
-        SECTION("split case #3")
-        {
-            const auto expected = std::vector<std::string>(1, "abc");
-
-            REQUIRE(split("abc", " ") == expected);
-        }
-
-        SECTION("split case #4")
-        {
-            const auto expected = std::vector<std::string>{};
-
-            REQUIRE(split("", " ") == expected);
-        }
-
-        SECTION("split case #5")
-        {
-            const auto expected = std::vector<std::string>{{{"abc"}, {"def"}, {"gh**"}}};
-
-            REQUIRE(split("***abc***def******gh**", "***") == expected);
-        }
+        REQUIRE_THROW(std::invalid_argument, split("a b c", ""));
     }
 
-    SECTION("trim")
+    TEST_METHOD(split_ignores_leading_and_trailing_separators)
+    {
+        const auto expected = std::vector<std::string>{{{"a"}, {"bcd"}, {"ef"}}};
+
+        REQUIRE(split("  a bcd ef ", " ") == expected);
+    }
+
+    TEST_METHOD(split_without_separator_occurrence)
+    {
+        const auto expected = std::vector<std::string>(1, "abc");
+
+        REQUIRE(split("abc", " ") == expected);
+    }
+
+    TEST_METHOD(split_empty_string)
+    {
+        const auto expected = std::vector<std::string>{};
+
+        REQUIRE(split("", " ") == expected);
+    }
+
+    TEST_METHOD(split_with_multiple_character_separator)
+    {
+        const auto expected = std::vector<std::string>{{{"abc"}, {"def"}, {"gh**"}}};
+
+        REQUIRE(split("***abc***def******gh**", "***") == expected);
+    }
+
+    TEST_METHOD(trim)
     {
         REQUIRE(trim("") == "");
 
@@ -101,10 +96,10 @@ TEST_CASE("string")
         REQUIRE(trim("gg") == "gg");
     }
 
-    SECTION("replaceBackSlashes")
+    TEST_METHOD(replace_back_slashes)
     {
         REQUIRE(replaceBackSlashes("a/b/c\\d\\\\e/f\\") == "a/b/c/d//e/f/");
 
         REQUIRE(replaceBackSlashes("") == "");
     }
-}
+};

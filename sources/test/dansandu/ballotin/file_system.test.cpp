@@ -10,9 +10,10 @@ using dansandu::ballotin::file_system::tryGetRelativePath;
 using dansandu::ballotin::file_system::writeAsciiFile;
 using dansandu::ballotin::file_system::writeBinaryFile;
 
-TEST_CASE("file_system")
+TEST_CLASS(FileSystemTest)
 {
-    SECTION("write and read binary")
+public:
+    TEST_METHOD(write_and_read_binary)
     {
         const auto expected = std::vector<uint8_t>({1, 2, 3, 4, 5, 6});
 
@@ -25,7 +26,7 @@ TEST_CASE("file_system")
         REQUIRE(actual == expected);
     }
 
-    SECTION("write and read ASCII")
+    TEST_METHOD(write_and_read_ascii)
     {
         const auto expected = std::string{"\tsome text to write\n"};
 
@@ -38,7 +39,7 @@ TEST_CASE("file_system")
         REQUIRE(actual == expected);
     }
 
-    SECTION("isSubpath")
+    TEST_METHOD(is_subpath)
     {
         REQUIRE(isSubpath("C:/sources/main/organization/artifact/file.cpp", "C:/sources"));
 
@@ -69,7 +70,7 @@ TEST_CASE("file_system")
         REQUIRE(!isSubpath("a", "b"));
     }
 
-    SECTION("tryGetRelativePath")
+    TEST_METHOD(try_get_relative_path)
     {
         auto relativePath = std::string{};
 
@@ -122,7 +123,7 @@ TEST_CASE("file_system")
         REQUIRE(!tryGetRelativePath("a", "b", relativePath));
     }
 
-    SECTION("file name")
+    TEST_METHOD(file_name)
     {
         REQUIRE(getFileName("") == std::string());
 
@@ -144,4 +145,4 @@ TEST_CASE("file_system")
 
         REQUIRE(getFileName("/") == std::string());
     }
-}
+};
