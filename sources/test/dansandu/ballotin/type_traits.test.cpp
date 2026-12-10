@@ -6,16 +6,17 @@ using dansandu::ballotin::type_traits::TypeDictionary;
 using dansandu::ballotin::type_traits::TypeEntry;
 using dansandu::ballotin::type_traits::TypeList;
 
-TEST_CASE("type_traits")
+TEST_CLASS(TypeTraitsTest)
 {
-    SECTION("type list")
+public:
+    TEST_METHOD(type_list)
     {
         REQUIRE(TypeList<int, float, double>::contains<int>);
 
         REQUIRE(!TypeList<int, float, double>::contains<char>);
     }
 
-    SECTION("type dictionary")
+    TEST_METHOD(type_dictionary)
     {
         using Dictionary = TypeDictionary<TypeEntry<int, unsigned>, TypeEntry<char, unsigned char>>;
 
@@ -28,7 +29,7 @@ TEST_CASE("type_traits")
         REQUIRE(std::is_same_v<Dictionary::Get<int>, unsigned>);
     }
 
-    SECTION("invokable void(int) const")
+    TEST_METHOD(invokable_void_int_const)
     {
         struct SomeInvokableType
         {
@@ -48,7 +49,7 @@ TEST_CASE("type_traits")
         REQUIRE(!Invokable<SomeInvokableType, void>);
     }
 
-    SECTION("invokable int()")
+    TEST_METHOD(invokable_int_without_parameters)
     {
         struct AnotherInvokableType
         {
@@ -64,4 +65,4 @@ TEST_CASE("type_traits")
 
         REQUIRE(!Invokable<AnotherInvokableType, void>);
     }
-}
+};

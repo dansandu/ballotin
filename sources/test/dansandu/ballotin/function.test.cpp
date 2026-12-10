@@ -29,9 +29,10 @@ void rawFunction(TrackedObject&)
 
 }
 
-TEST_CASE("function")
+TEST_CLASS(FunctionTest)
 {
-    SECTION("empty function")
+public:
+    TEST_METHOD(empty_function)
     {
         Function<void()> function;
 
@@ -40,7 +41,7 @@ TEST_CASE("function")
         REQUIRE_THROW(std::logic_error, function());
     }
 
-    SECTION("construction from function pointer")
+    TEST_METHOD(construction_from_function_pointer)
     {
         auto session = TrackedObjectSession{};
 
@@ -91,7 +92,7 @@ TEST_CASE("function")
         REQUIRE(session.getDestructorCalls() == 1);
     }
 
-    SECTION("construction from lambda object")
+    TEST_METHOD(construction_from_lambda_object)
     {
         auto session = TrackedObjectSession{};
 
@@ -140,7 +141,7 @@ TEST_CASE("function")
         REQUIRE(session.getDestructorCalls() == 2 + msvcCorrection);
     }
 
-    SECTION("construction from mutable lambda object")
+    TEST_METHOD(construction_from_mutable_lambda_object)
     {
         auto session = TrackedObjectSession{};
 
@@ -189,7 +190,7 @@ TEST_CASE("function")
         REQUIRE(session.getDestructorCalls() == 2 + msvcCorrection);
     }
 
-    SECTION("construction from invokable type")
+    TEST_METHOD(construction_from_invokable_type)
     {
         auto session = TrackedObjectSession{};
 
@@ -252,7 +253,7 @@ TEST_CASE("function")
         REQUIRE(session.getDestructorCalls() == 2);
     }
 
-    SECTION("copy construction")
+    TEST_METHOD(copy_construction)
     {
         auto session = TrackedObjectSession{};
 
@@ -309,7 +310,7 @@ TEST_CASE("function")
         REQUIRE(session.getDestructorCalls() == 3 + msvcCorrection);
     }
 
-    SECTION("move construction")
+    TEST_METHOD(move_construction)
     {
         auto session = TrackedObjectSession{};
 
@@ -366,7 +367,7 @@ TEST_CASE("function")
         REQUIRE(session.getDestructorCalls() == 2 + msvcCorrection);
     }
 
-    SECTION("copy assignment")
+    TEST_METHOD(copy_assignment)
     {
         auto session = TrackedObjectSession{};
 
@@ -427,7 +428,7 @@ TEST_CASE("function")
         REQUIRE(session.getDestructorCalls() == 5 + 2 * msvcCorrection);
     }
 
-    SECTION("move assignment")
+    TEST_METHOD(move_assignment)
     {
         auto session = TrackedObjectSession{};
 
@@ -488,7 +489,7 @@ TEST_CASE("function")
         REQUIRE(session.getDestructorCalls() == 4 + 2 * msvcCorrection);
     }
 
-    SECTION("argument passing by mutable left value reference")
+    TEST_METHOD(argument_passing_by_mutable_left_value_reference)
     {
         auto session = TrackedObjectSession{};
 
@@ -525,7 +526,7 @@ TEST_CASE("function")
         REQUIRE(session.getDestructorCalls() == 1);
     }
 
-    SECTION("argument passing by immutable left value reference")
+    TEST_METHOD(argument_passing_by_immutable_left_value_reference)
     {
         auto session = TrackedObjectSession{};
 
@@ -562,7 +563,7 @@ TEST_CASE("function")
         REQUIRE(session.getDestructorCalls() == 1);
     }
 
-    SECTION("argument passing by mutable right value reference")
+    TEST_METHOD(argument_passing_by_mutable_right_value_reference)
     {
         auto session = TrackedObjectSession{};
 
@@ -597,7 +598,7 @@ TEST_CASE("function")
         REQUIRE(session.getDestructorCalls() == 1);
     }
 
-    SECTION("argument passing by immutable right value reference")
+    TEST_METHOD(argument_passing_by_immutable_right_value_reference)
     {
         auto session = TrackedObjectSession{};
 
@@ -632,7 +633,7 @@ TEST_CASE("function")
         REQUIRE(session.getDestructorCalls() == 1);
     }
 
-    SECTION("argument passing by value")
+    TEST_METHOD(argument_passing_by_value)
     {
         auto session = TrackedObjectSession{};
 
@@ -667,40 +668,37 @@ TEST_CASE("function")
         REQUIRE(session.getDestructorCalls() == 3);
     }
 
-    SECTION("conversion")
+    TEST_METHOD(conversion_positive)
     {
-        SECTION("positive")
-        {
-            REQUIRE(std::is_assignable_v<Function<void(int)>, void (*)(int)>);
+        REQUIRE(std::is_assignable_v<Function<void(int)>, void (*)(int)>);
 
-            REQUIRE(std::is_assignable_v<Function<void(int&)>, void (*)(int&)>);
+        REQUIRE(std::is_assignable_v<Function<void(int&)>, void (*)(int&)>);
 
-            REQUIRE(std::is_assignable_v<Function<void(const int)>, void (*)(int)>);
+        REQUIRE(std::is_assignable_v<Function<void(const int)>, void (*)(int)>);
 
-            REQUIRE(std::is_assignable_v<Function<void(int)>, void (*)(const int)>);
-        }
-
-        SECTION("negative")
-        {
-            REQUIRE(!std::is_assignable_v<Function<void()>, UniqueFunction<void()>>);
-
-            REQUIRE(!std::is_assignable_v<Function<void(int&)>, void (*)(int)>);
-
-            REQUIRE(!std::is_assignable_v<Function<void(int)>, void (*)(int&)>);
-
-            REQUIRE(!std::is_assignable_v<Function<void(int&&)>, void (*)(int&)>);
-
-            REQUIRE(!std::is_assignable_v<Function<void(const int&&)>, void (*)(int&&)>);
-
-            REQUIRE(!std::is_assignable_v<Function<void(const int&)>, void (*)(int&)>);
-
-            REQUIRE(!std::is_assignable_v<Function<void(int&&)>, void (*)(const int&&)>);
-
-            REQUIRE(!std::is_assignable_v<Function<void(int&)>, void (*)(const int&)>);
-
-            REQUIRE(!std::is_assignable_v<Function<double()>, int (*)()>);
-
-            REQUIRE(!std::is_assignable_v<Function<void(double)>, void (*)(int)>);
-        }
+        REQUIRE(std::is_assignable_v<Function<void(int)>, void (*)(const int)>);
     }
-}
+
+    TEST_METHOD(conversion_negative)
+    {
+        REQUIRE(!std::is_assignable_v<Function<void()>, UniqueFunction<void()>>);
+
+        REQUIRE(!std::is_assignable_v<Function<void(int&)>, void (*)(int)>);
+
+        REQUIRE(!std::is_assignable_v<Function<void(int)>, void (*)(int&)>);
+
+        REQUIRE(!std::is_assignable_v<Function<void(int&&)>, void (*)(int&)>);
+
+        REQUIRE(!std::is_assignable_v<Function<void(const int&&)>, void (*)(int&&)>);
+
+        REQUIRE(!std::is_assignable_v<Function<void(const int&)>, void (*)(int&)>);
+
+        REQUIRE(!std::is_assignable_v<Function<void(int&&)>, void (*)(const int&&)>);
+
+        REQUIRE(!std::is_assignable_v<Function<void(int&)>, void (*)(const int&)>);
+
+        REQUIRE(!std::is_assignable_v<Function<double()>, int (*)()>);
+
+        REQUIRE(!std::is_assignable_v<Function<void(double)>, void (*)(int)>);
+    }
+};

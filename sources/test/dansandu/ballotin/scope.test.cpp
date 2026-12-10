@@ -3,99 +3,91 @@
 
 #include <stdexcept>
 
-TEST_CASE("scope")
+TEST_CLASS(ScopeTest)
 {
-    SECTION("failure guard")
+public:
+    TEST_METHOD(failure_guard_with_success)
     {
-        SECTION("with success")
+        auto triggered = false;
+
         {
-            auto triggered = false;
-
-            {
-                SCOPE_FAILURE([&] { triggered = true; });
-            }
-
-            REQUIRE(!triggered);
+            SCOPE_FAILURE([&] { triggered = true; });
         }
 
-        SECTION("with failure")
-        {
-            auto triggered = false;
-
-            const auto failingFunction = [&]()
-            {
-                SCOPE_FAILURE([&] { triggered = true; });
-
-                throw std::runtime_error("error");
-            };
-
-            REQUIRE_THROW(std::runtime_error, failingFunction());
-
-            REQUIRE(triggered);
-        }
+        REQUIRE(!triggered);
     }
 
-    SECTION("success guard")
+    TEST_METHOD(failure_guard_with_failure)
     {
-        SECTION("with success")
+        auto triggered = false;
+
+        const auto failingFunction = [&]()
         {
-            auto triggered = false;
+            SCOPE_FAILURE([&] { triggered = true; });
 
-            {
-                SCOPE_SUCCESS([&] { triggered = true; });
-            }
+            throw std::runtime_error("error");
+        };
 
-            REQUIRE(triggered);
-        }
+        REQUIRE_THROW(std::runtime_error, failingFunction());
 
-        SECTION("with failure")
-        {
-            auto triggered = false;
-
-            const auto failingFunction = [&]()
-            {
-                SCOPE_SUCCESS([&] { triggered = true; });
-
-                throw std::runtime_error("error");
-            };
-
-            REQUIRE_THROW(std::runtime_error, failingFunction());
-
-            REQUIRE(!triggered);
-        }
+        REQUIRE(triggered);
     }
 
-    SECTION("exit guard")
+    TEST_METHOD(success_guard_with_success)
     {
-        SECTION("with success")
+        auto triggered = false;
+
         {
-            auto triggered = false;
-
-            {
-                SCOPE_EXIT([&] { triggered = true; });
-            }
-
-            REQUIRE(triggered);
+            SCOPE_SUCCESS([&] { triggered = true; });
         }
 
-        SECTION("with failure")
-        {
-            auto triggered = false;
-
-            const auto failingFunction = [&]()
-            {
-                SCOPE_EXIT([&] { triggered = true; });
-
-                throw std::runtime_error("error");
-            };
-
-            REQUIRE_THROW(std::runtime_error, failingFunction());
-
-            REQUIRE(triggered);
-        }
+        REQUIRE(triggered);
     }
 
-    SECTION("multiple guards")
+    TEST_METHOD(success_guard_with_failure)
+    {
+        auto triggered = false;
+
+        const auto failingFunction = [&]()
+        {
+            SCOPE_SUCCESS([&] { triggered = true; });
+
+            throw std::runtime_error("error");
+        };
+
+        REQUIRE_THROW(std::runtime_error, failingFunction());
+
+        REQUIRE(!triggered);
+    }
+
+    TEST_METHOD(exit_guard_with_success)
+    {
+        auto triggered = false;
+
+        {
+            SCOPE_EXIT([&] { triggered = true; });
+        }
+
+        REQUIRE(triggered);
+    }
+
+    TEST_METHOD(exit_guard_with_failure)
+    {
+        auto triggered = false;
+
+        const auto failingFunction = [&]()
+        {
+            SCOPE_EXIT([&] { triggered = true; });
+
+            throw std::runtime_error("error");
+        };
+
+        REQUIRE_THROW(std::runtime_error, failingFunction());
+
+        REQUIRE(triggered);
+    }
+
+    TEST_METHOD(multiple_guards)
     {
         auto counter = 0;
 
@@ -111,4 +103,4 @@ TEST_CASE("scope")
 
         REQUIRE(counter == 3);
     }
-}
+};
