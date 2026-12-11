@@ -1,5 +1,6 @@
 #pragma once
 
+#include "dansandu/ballotin/library_export.hpp"
 #include "dansandu/journey/utility.hpp"
 
 #include <cstdint>
@@ -11,13 +12,13 @@
 namespace dansandu::ballotin::file_system
 {
 
-PRALINE_EXPORT void writeBinaryFile(const std::string& path, const std::span<const uint8_t> bytes);
+DANSANDU_BALLOTIN_EXPORT void writeBinaryFile(const std::string& path, const std::span<const uint8_t> bytes);
 
-PRALINE_EXPORT std::vector<uint8_t> readBinaryFile(const std::string& path);
+DANSANDU_BALLOTIN_EXPORT std::vector<uint8_t> readBinaryFile(const std::string& path);
 
-PRALINE_EXPORT void writeAsciiFile(const std::string& path, const std::span<const char> bytes);
+DANSANDU_BALLOTIN_EXPORT void writeAsciiFile(const std::string& path, const std::span<const char> bytes);
 
-PRALINE_EXPORT std::string readAsciiFile(const std::string& path);
+DANSANDU_BALLOTIN_EXPORT std::string readAsciiFile(const std::string& path);
 
 using dansandu::journey::utility::writeToStandardOutput;
 
