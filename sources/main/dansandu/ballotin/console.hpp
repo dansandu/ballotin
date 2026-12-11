@@ -1,5 +1,7 @@
 #pragma once
 
+#include "dansandu/ballotin/library_export.hpp"
+
 #include <string>
 
 namespace dansandu::ballotin::console
@@ -15,6 +17,6 @@ enum class TextHighlight
     Magenta,
 };
 
-PRALINE_EXPORT std::wstring highlightText(const std::wstring& text, const TextHighlight textHighlight);
+DANSANDU_BALLOTIN_EXPORT std::wstring highlightText(const std::wstring& text, const TextHighlight textHighlight);
 
 }

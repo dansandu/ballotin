@@ -1,5 +1,6 @@
 #pragma once
 
+#include "dansandu/ballotin/library_export.hpp"
 #include "dansandu/journey/utility.hpp"
 
 #include <sstream>
@@ -24,9 +25,10 @@ auto join(const Iterable& iterable, const std::string_view separator)
     return result;
 }
 
-PRALINE_EXPORT std::vector<std::string> split(const std::string_view string, const std::string_view delimiter);
+DANSANDU_BALLOTIN_EXPORT std::vector<std::string> split(const std::string_view string,
+                                                        const std::string_view delimiter);
 
-PRALINE_EXPORT std::string trim(const std::string_view string);
+DANSANDU_BALLOTIN_EXPORT std::string trim(const std::string_view string);
 
 using dansandu::journey::utility::format;
 
